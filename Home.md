@@ -1,3 +1,6 @@
+
+https://blog.51cto.com/u_15437298/4689843
+
 # 一、java基础
 ## 1. JVM
 ## 1.1 jvm组成
@@ -160,3 +163,41 @@ https://blog.csdn.net/the_one_and_only/article/details/121198810
 https://segmentfault.com/a/1190000037558761
 ### 3.6 ThreadLocal
 https://www.cnblogs.com/wupeixuan/p/12638203.html
+https://blog.csdn.net/u010445301/article/details/111322569
+### 3.7 线程池
+https://www.cnblogs.com/chiangchou/p/thread-pool.html
+- 7大参数 ：
+ThreadPoolExecutoer(int corePoolSize,int maxinumPoolSize, long keepAliveTime,TimeUnit uint, BlockingQueueue<Runnable> workQueue, ThreadFactory threadFactory, RejectExecutionHandler handler) 核心线程数，最大线程数，超过核心线程的线程等待时长，时间单位，任务排队队列，线程产生方式，拒绝策略
+- 4种拒绝策略：
+ 1）AbortPolicy -抛出异常
+ 2）DiscardPolicy - 什么也不做，直接忽略
+ 3）DiscardOldPolicy - 丢弃队列中最老的任务，为新任务腾地
+ 4）CallerRunsPolicy - 直接由提交任务者执行这个任务
+- 执行的顺序为：corePool->任务队列->maximunPool->rejectPolicy
+- 线程任务的提交方式： execute和submit
+    区别：
+    execute提交的是Runnable类型任务，submit提交的是Runnable或Callable类型任务；execute没有返回值，submit会返回一个Future对象；
+    execute有异常会直接抛出，并重启一个新线程，submit不会直接抛出异常，会保存在Future.get()方法中；如果设置了UncaughtExceptionHander对submit提交不生效。
+- 线程数设置多少合适？
+ 1）cpu密集型计算 cpu核数+1
+ 2）I/O密集型计算 （cpu和IO耗时大者 + 1）* 核数
+
+
+#  二、Spring
+https://www.cnblogs.com/hellovoyager1/p/9316633.html
+IOC的实现：
+1） 初始化 IoC 容器。
+2） 读取配置文件。
+3）将配置文件转换为容器识别对的数据结构（这个数据结构在Spring中叫做 BeanDefinition
+4） 利用数据结构依次实例化相应的对象
+5）注入对象之间的依赖关系
+
+**Springboot**
+https://www.cnblogs.com/javaguide/p/springboot-auto-config.html
+springboot自动装配 ：
+SpringBoot 在启动时会扫描外部引用 jar 包中的META-INF/spring.factories文件，将文件中配置的类型信息加载到 Spring 容器（此处涉及到 JVM 类加载机制与 Spring 的容器知识），并执行类中定义的各种操作。对于外部 jar 来说，只需要按照 SpringBoot 定义的标准，就能将自己的功能装置进 SpringBoot。
+springboot怎么实现自动装配的？
+三个注解 @EnableAutoConfigruation @Configuration @componentScan 
+# 三、MySQL
+# 四、Redis
+# 五、MQ
